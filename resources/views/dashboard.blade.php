@@ -16,19 +16,22 @@
         @if(isset($feed))
             <form action="{{ route('feeds.mark-all-read', $feed) }}" method="POST" class="inline">
                 @csrf
-                <button type="submit" class="cursor-pointer bg-white dark:bg-surface-800 border border-surface-200 dark:border-surface-700 text-surface-700 dark:text-surface-200 hover:text-orange-600 dark:hover:text-orange-400 px-3 py-1.5 rounded-lg text-sm font-medium flex items-center gap-2 transition-all" 
-                        title="Mark all as read and go to next feed">
-                    <ion-icon name="checkmark-done-outline"></ion-icon>
-                    <span class="hidden lg:inline">Mark All Read {{ isset($nextFeed) ? '& Next' : '' }}</span>
-                    <span class="lg:hidden">Read {{ isset($nextFeed) ? '→' : '' }}</span>
+                <button type="submit" class="cursor-pointer bg-white dark:bg-surface-800 border border-surface-200 dark:border-surface-700 text-surface-700 dark:text-surface-200 hover:text-orange-600 dark:hover:text-orange-400 p-1.5 rounded-lg transition-all flex items-center justify-center"
+                        title="{{ isset($nextFeed) ? 'Mark all as read and go to next feed' : 'Mark all as read' }}"
+                        aria-label="{{ isset($nextFeed) ? 'Mark all as read and go to next feed' : 'Mark all as read' }}">
+                    {{-- Inline broom: Ionicons has no broom glyph --}}
+                    <svg data-icon="broom" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 4l-7 7" />
+                        <path d="M10.5 8.5l5 5-4.5 7.5L3 13z" />
+                        <path d="M6.5 15.5l2.5-2M9 18l2.5-2.5" />
+                    </svg>
                 </button>
             </form>
 
             <form action="{{ route('feeds.clear', $feed) }}" method="POST" class="inline" onsubmit="return confirm('¿Vaciar permanentemente este feed? (Se conservarán guardados y favoritos)');">
                 @csrf
-                <button type="submit" class="cursor-pointer border border-red-200 dark:border-red-900/30 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/10 px-3 py-1.5 rounded-lg text-sm font-medium flex items-center gap-2 transition-all" title="Vaciar Feed">
-                    <ion-icon name="trash-outline"></ion-icon>
-                    <span class="hidden lg:inline">Vaciar</span>
+                <button type="submit" class="cursor-pointer border border-red-200 dark:border-red-900/30 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/10 p-1.5 rounded-lg transition-all flex items-center justify-center" title="Vaciar Feed" aria-label="Vaciar Feed">
+                    <ion-icon name="trash-outline" class="text-xl" aria-hidden="true"></ion-icon>
                 </button>
             </form>
 
