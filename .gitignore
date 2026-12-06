@@ -30,3 +30,5 @@ Thumbs.db
 .mcp/
 mcp.json
 .cursor/
+# atl internal
+.atl/
